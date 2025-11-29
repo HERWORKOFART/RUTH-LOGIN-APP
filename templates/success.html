@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Account Created</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <style>
+    .success-container {
+      text-align: center;
+      margin-top: 50px;
+      animation: fadeIn 1s ease-in;
+    }
+
+    .checkmark {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      display: inline-block;
+      border: 4px solid #4CAF50;
+      position: relative;
+      animation: pop 0.5s ease-in-out;
+    }
+
+    .checkmark::after {
+      content: '';
+      position: absolute;
+      left: 22px;
+      top: 40px;
+      width: 25px;
+      height: 50px;
+      border-right: 4px solid #4CAF50;
+      border-bottom: 4px solid #4CAF50;
+      transform: rotate(45deg);
+      animation: draw 0.5s ease-in-out;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes draw {
+      from { height: 0; width: 0; opacity: 0; }
+      to { height: 50px; width: 25px; opacity: 1; }
+    }
+
+    .profile-pic {
+      margin-top: 30px;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #4CAF50;
+    }
+
+    h1, p {
+      color: #333;
+    }
+
+    a {
+      display: inline-block;
+      margin-top: 20px;
+      text-decoration: none;
+      color: #4CAF50;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="success-container">
+    <div class="checkmark"></div>
+    <h1>Account Created Successfully 🎉</h1>
+    <p>Welcome, {{name}}</p>
+    <img src="{{ photo_filename }}" alt="Profile Picture" width="200">
+    <p>Your registration for HERWORKOFART was successful.</p>
+    <a href="/">Go back to Login</a>
+  </div>
+</body>
+</html>
